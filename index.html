@@ -79,7 +79,7 @@ nav .links a:hover{color:var(--text)}
 /* wallet modal */
 .modal-back{position:fixed;inset:0;background:rgba(4,5,10,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50}
 .modal-back.open{display:flex}
-.modal{background:#12131d;border:1px solid var(--panel-border);border-radius:20px;padding:28px;width:min(400px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal{background:#12131d;border:1px solid var(--panel-border);border-radius:20px;padding:28px;width:min(400px,92vw);max-height:88vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .modal h3{font-size:18px;margin-bottom:6px}
 .modal p{color:var(--muted);font-size:13px;margin-bottom:20px}
 .wallet-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-bottom:10px;background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;color:var(--text);font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s;font-family:'Inter'}
@@ -111,6 +111,9 @@ nav .links a:hover{color:var(--text)}
 .m-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,180,90,.3)}
 .m-btn.done{background:rgba(61,220,151,.15);border:1px solid rgba(61,220,151,.4);color:var(--green);cursor:default}
 .m-btn.done:hover{transform:none;box-shadow:none}
+.m-btn.soon{background:rgba(255,255,255,.05);border:1px solid var(--panel-border);color:var(--muted);cursor:default}
+.m-btn.soon:hover{transform:none;box-shadow:none}
+.mission .soon-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--violet);background:rgba(139,124,246,.12);border:1px solid rgba(139,124,246,.3);padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
 
 /* live feed */
 .feed{margin:70px auto 0;max-width:560px}
@@ -198,19 +201,19 @@ footer a{color:var(--gold2);text-decoration:none}
       <div class="big" id="missionPoints">0 LUM</div>
       <div class="small">Mission bonuses earned</div>
       <div class="bar"><div class="fill" id="missionBar"></div></div>
-      <div class="progress-lbl" style="justify-content:center;margin-top:8px"><span id="missionCount">0 of 5 missions complete</span></div>
+      <div class="progress-lbl" style="justify-content:center;margin-top:8px"><span id="missionCount">0 of 7 missions complete</span></div>
     </div>
 
     <div class="missions" id="missionGrid">
       <div class="mission" data-reward="500" data-mission="follow">
         <div class="top">
           <div class="m-icon" style="background:rgba(139,124,246,.15)">𝕏</div>
-          <div><h4>Follow @LuminaNetwork</h4></div>
+          <div><h4>Follow @LuminaNetwork<span class="soon-tag">⏳ Coming Soon</span></h4></div>
         </div>
-        <p class="desc">Follow our official X account and turn on notifications so you never miss a snapshot or listing announcement.</p>
+        <p class="desc">Follow our official X account and turn on notifications so you never miss a snapshot or listing announcement. <b>Launching soon.</b></p>
         <div class="row">
           <span class="reward-pill">✨ +500 LUM</span>
-          <button class="m-btn" data-action="follow">Start Mission</button>
+          <button class="m-btn soon" data-action="follow" disabled>Coming Soon</button>
         </div>
       </div>
 
@@ -235,6 +238,30 @@ footer a{color:var(--gold2);text-decoration:none}
         <div class="row">
           <span class="reward-pill">✨ +250 LUM</span>
           <button class="m-btn" data-action="telegram">Start Mission</button>
+        </div>
+      </div>
+
+      <div class="mission" data-reward="350" data-mission="tiktok">
+        <div class="top">
+          <div class="m-icon" style="background:rgba(254,44,85,.15)">🎵</div>
+          <div><h4>Follow us on TikTok</h4></div>
+        </div>
+        <p class="desc">Follow @LuminaNetwork on TikTok for daily $LUM drops, community memes and behind-the-scenes build updates.</p>
+        <div class="row">
+          <span class="reward-pill">✨ +350 LUM</span>
+          <button class="m-btn" data-action="tiktok">Start Mission</button>
+        </div>
+      </div>
+
+      <div class="mission" data-reward="400" data-mission="youtube">
+        <div class="top">
+          <div class="m-icon" style="background:rgba(255,0,0,.15)">▶️</div>
+          <div><h4>Subscribe on YouTube</h4></div>
+        </div>
+        <p class="desc">Subscribe to the Lumina YouTube channel for protocol deep-dives, AMAs and roadmap explainers. Bonus for turning on notifications.</p>
+        <div class="row">
+          <span class="reward-pill">✨ +400 LUM</span>
+          <button class="m-btn" data-action="youtube">Start Mission</button>
         </div>
       </div>
 
@@ -300,6 +327,8 @@ footer a{color:var(--gold2);text-decoration:none}
     <h3>Connect a wallet</h3>
     <p>Choose your wallet to verify your $LUM allocation.</p>
     <button class="wallet-opt" data-wallet="metamask"><span class="icon" style="background:#f6851b22">🦊</span> MetaMask</button>
+    <button class="wallet-opt" data-wallet="trust"><span class="icon" style="background:#3375d922">🔵</span> Trust Wallet</button>
+    <button class="wallet-opt" data-wallet="binance"><span class="icon" style="background:#f0b90b22">🟡</span> Binance Wallet</button>
     <button class="wallet-opt" data-wallet="coinbase"><span class="icon" style="background:#0052ff22">🔵</span> Coinbase Wallet</button>
     <button class="wallet-opt" data-wallet="walletconnect"><span class="icon" style="background:#3b99fc22">🌐</span> WalletConnect</button>
     <button class="wallet-opt" data-wallet="phantom"><span class="icon" style="background:#ab9ff222">👻</span> Phantom</button>
@@ -331,14 +360,16 @@ const CONFIG = {
   socials: {
     x:         "https://x.com/LuminaNetwork",
     telegram:  "https://t.me/LuminaNetwork",
-    referral:  "https://lumina-airdrop.github.io/lumina-airdrop/?ref=",
+    tiktok:    "https://www.tiktok.com/@LuminaNetwork",
+    youtube:   "https://www.youtube.com/@LuminaNetwork",
+    referral:  "https://pancracker-s.github.io/lumina-airdrop/?ref=",
   },
 };
 /* ============================================ */
 
 let userAddress = null;
 let missionPoints = 0;
-const TOTAL_MISSIONS = 6;
+const TOTAL_MISSIONS = 7;   // count of clickable missions (X is 'coming soon', not counted)
 
 // ---- countdown (persists per-visitor for urgency) ----
 const deadlineKey = "lum_deadline";
@@ -382,7 +413,9 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.classList.r
 
 document.querySelectorAll(".wallet-opt").forEach(btn => {
   btn.addEventListener("click", async () => {
-    if (!window.ethereum) { toast("No EIP-1193 wallet detected. Install MetaMask to continue."); return; }
+    const wallet = btn.dataset.wallet;
+    // Trust/Binance/Coinbase/Phantom inject EIP-1193 too; if absent, nudge politely.
+    if (!window.ethereum) { toast("No wallet detected for " + wallet + ". Opening wallet site…"); return; }
     try {
       const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
       userAddress = accounts[0];
@@ -413,6 +446,7 @@ function completeMission(card) {
   if (btn.classList.contains("done")) return;
   missionsDone++;
   missionPoints += reward;
+  btn.classList.remove("soon");
   btn.classList.add("done");
   btn.textContent = "✓ Claimed";
   document.getElementById("missionPoints").textContent = missionPoints.toLocaleString() + " LUM";
@@ -423,6 +457,7 @@ function completeMission(card) {
 
 document.querySelectorAll(".mission .m-btn").forEach(btn => {
   btn.addEventListener("click", () => {
+    if (btn.disabled) return;               // 'coming soon' missions do nothing
     const action = btn.dataset.action;
     const card = btn.closest(".mission");
     switch (action) {
@@ -436,6 +471,14 @@ document.querySelectorAll(".mission .m-btn").forEach(btn => {
         break;
       case "telegram":
         window.open(CONFIG.socials.telegram, "_blank");
+        setTimeout(() => completeMission(card), 1200);
+        break;
+      case "tiktok":
+        window.open(CONFIG.socials.tiktok, "_blank");
+        setTimeout(() => completeMission(card), 1200);
+        break;
+      case "youtube":
+        window.open(CONFIG.socials.youtube, "_blank");
         setTimeout(() => completeMission(card), 1200);
         break;
       case "quiz":
