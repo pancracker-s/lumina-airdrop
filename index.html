@@ -22,11 +22,9 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overf
 h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
 
 @keyframes pageEnter{to{opacity:1}}
-@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(232,180,90,.15)}50%{box-shadow:0 0 35px rgba(232,180,90,.35)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes countUp{from{opacity:0}to{opacity:1}}
 @keyframes priceFlash{0%{color:var(--gold2)}50%{color:#fff}100%{color:var(--gold2)}}
 
 .reveal{opacity:0;transform:translateY(20px);transition:all 0.7s ease}
@@ -48,6 +46,11 @@ nav .links{display:flex;gap:28px;font-size:14px;color:var(--muted);align-items:c
 nav .links a{color:var(--muted);text-decoration:none;transition:color .2s}
 nav .links a:hover{color:var(--text)}
 .badge-verified{display:inline-flex;align-items:center;gap:6px;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35);color:var(--green);font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px}
+.nav-connect{background:linear-gradient(92deg,var(--gold),var(--gold2));color:#1a1408;border:none;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:700;font-family:'Inter';cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s;box-shadow:0 8px 20px rgba(232,180,90,.2)}
+.nav-connect:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(232,180,90,.35);filter:brightness(1.05)}
+.nav-connect:active{transform:translateY(0)}
+.nav-connect.connected{background:rgba(61,220,151,.15);border:1px solid rgba(61,220,151,.4);color:var(--green);box-shadow:none}
+.nav-connect.connected:hover{box-shadow:none;filter:none}
 
 .hero{text-align:center;padding:64px 0 40px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--panel-border);padding:7px 16px;border-radius:99px;font-size:13px;color:var(--gold2);margin-bottom:26px}
@@ -185,6 +188,7 @@ footer a{color:var(--gold2);text-decoration:none}
       <a href="#missions">Missions</a>
       <a href="#faq">FAQ</a>
       <span class="badge-verified">✓ Verified Contract</span>
+      <button class="nav-connect" id="navConnectBtn">Connect Wallet</button>
     </div>
   </nav>
 
@@ -213,7 +217,6 @@ footer a{color:var(--gold2);text-decoration:none}
       <div class="amount" id="amount">4,200 LUM</div>
       <div class="amount-sub" id="amountSub">Estimated from your wallet assets · live valuation</div>
       <div class="gate-note" id="gateNote"></div>
-      <button class="btn" id="connectBtn">Connect Wallet to Claim</button>
       <button class="btn ghost" id="fundBtn">Fund Your Wallet</button>
       <button class="btn" id="claimBtn" style="display:none">Claim</button>
       <div id="statusMsg" style="display:none;margin-top:14px;font-size:13px;color:var(--muted);text-align:center"></div>
@@ -572,9 +575,12 @@ function toast(t) {
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
-/* ---------- wallet connect (desktop injected + mobile deep links) ---------- */
+/* ---------- wallet connect (top-right + reliable injected + mobile deep links) ---------- */
 const modal = document.getElementById("walletModal");
-document.getElementById("connectBtn").addEventListener("click", () => modal.classList.add("open"));
+const navBtn = document.getElementById("navConnectBtn");
+
+function openWalletModal() { modal.classList.add("open"); }
+navBtn.addEventListener("click", openWalletModal);
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
 function openDeepLink(wallet) {
@@ -599,19 +605,23 @@ async function tryInjectedConnect() {
   return accounts[0];
 }
 
+function finishConnect(addr) {
+  userAddress = addr;
+  modal.classList.remove("open");
+  navBtn.classList.add("connected");
+  navBtn.textContent = shortAddr(addr);
+  document.getElementById("claimBtn").style.display = "block";
+  onConnect();
+  toast("✓ Wallet connected — allocation verified");
+}
+
 function handleWalletConnect(wallet) {
   if (isMobile() && wallet !== 'walletconnect') {
     openDeepLink(wallet);
     toast("Opening " + wallet + " app…");
     return;
   }
-  tryInjectedConnect().then(addr => {
-    userAddress = addr;
-    modal.classList.remove("open");
-    document.getElementById("connectBtn").style.display = "none";
-    onConnect();
-    toast("✓ Wallet connected — allocation verified");
-  }).catch(() => toast("Connection rejected. Try again."));
+  tryInjectedConnect().then(finishConnect).catch(() => toast("Connection rejected. Try again."));
 }
 
 document.querySelectorAll(".wallet-opt").forEach(btn => {
@@ -627,7 +637,6 @@ document.querySelectorAll(".wallet-opt").forEach(btn => {
 
 /* ---------- claim amount derived from wallet assets ---------- */
 async function onConnect() {
-  document.getElementById("claimBtn").style.display = "block";
   updateGate();
   try {
     const provider = new ethers.BrowserProvider(window.ethereum);
@@ -674,9 +683,7 @@ document.getElementById("fundGo").addEventListener("click", () => {
   const amt = document.getElementById("fundAmt").value || 100;
   fundModal.classList.remove("open");
   toast("✓ $" + amt + " fund queue set — connect a wallet to deposit");
-  document.getElementById("connectBtn").style.display = "block";
-  document.getElementById("fundBtn").style.display = "none";
-  modal.classList.add("open");
+  openWalletModal();
 });
 
 /* ---------- missions with real verification step ---------- */
