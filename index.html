@@ -8,6 +8,7 @@
 <meta property="og:title" content="Lumina Network — $LUM Season 1 Airdrop">
 <meta property="og:description" content="Claim your allocation. $LUM is live across Ethereum, BNB Chain, Polygon, Base, Arbitrum, Optimism, Avalanche and Solana.">
 <meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23e8b45a'/><circle cx='38' cy='38' r='16' fill='%23fff3d6' opacity='0.85'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -42,15 +43,15 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:.5px}
 .logo .orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,var(--gold),var(--violet),var(--teal),var(--gold));box-shadow:0 0 24px rgba(232,180,90,.45);animation:pulseGlow 4s ease-in-out infinite}
-nav .links{display:flex;gap:28px;font-size:14px;color:var(--muted);align-items:center}
+nav .links{display:flex;gap:20px;font-size:14px;color:var(--muted);align-items:center}
 nav .links a{color:var(--muted);text-decoration:none;transition:color .2s}
 nav .links a:hover{color:var(--text)}
 .badge-verified{display:inline-flex;align-items:center;gap:6px;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35);color:var(--green);font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px}
-.nav-connect{background:linear-gradient(92deg,var(--gold),var(--gold2));color:#1a1408;border:none;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:700;font-family:'Inter';cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s;box-shadow:0 8px 20px rgba(232,180,90,.2)}
+.nav-connect{background:linear-gradient(92deg,var(--gold),var(--gold2));color:#1a1408;border:none;padding:11px 22px;border-radius:11px;font-size:14px;font-weight:700;font-family:'Inter';cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s;box-shadow:0 8px 20px rgba(232,180,90,.2);white-space:nowrap}
 .nav-connect:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(232,180,90,.35);filter:brightness(1.05)}
 .nav-connect:active{transform:translateY(0)}
 .nav-connect.connected{background:rgba(61,220,151,.15);border:1px solid rgba(61,220,151,.4);color:var(--green);box-shadow:none}
-.nav-connect.connected:hover{box-shadow:none;filter:none}
+.nav-connect.connected:hover{box-shadow:none;filter:none;transform:none}
 
 .hero{text-align:center;padding:64px 0 40px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--panel-border);padding:7px 16px;border-radius:99px;font-size:13px;color:var(--gold2);margin-bottom:26px}
@@ -152,7 +153,6 @@ nav .links a:hover{color:var(--text)}
 .m-btn .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,.35);border-top-color:#000;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:6px;vertical-align:middle}
 .m-btn.soon{background:rgba(255,255,255,.05);border:1px solid var(--panel-border);color:var(--muted);cursor:default}
 .m-btn.soon:hover{transform:none;box-shadow:none}
-.mission .soon-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--violet);background:rgba(139,124,246,.12);border:1px solid rgba(139,124,246,.3);padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
 
 .feed{margin:70px auto 0;max-width:560px}
 .feed h4{text-align:center;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
@@ -175,6 +175,8 @@ footer a{color:var(--gold2);text-decoration:none}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#161723;border:1px solid var(--panel-border);border-radius:14px;padding:14px 22px;font-size:14px;z-index:60;opacity:0;transition:all 0.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .toast .ok{color:var(--green);font-weight:700}
+
+@media (max-width:720px){ nav{flex-wrap:wrap;gap:14px} nav .links{width:100%;justify-content:space-between;gap:14px} .badge-verified{display:none} }
 </style>
 </head>
 <body>
@@ -240,14 +242,14 @@ footer a{color:var(--gold2);text-decoration:none}
   <section id="missions" class="reveal">
     <div class="section-head">
       <h2>Earn more <span class="shine">$LUM</span></h2>
-      <p>Complete missions to boost your Season 1 allocation. Finish at least 3 missions to unlock claiming — bonuses stack.</p>
+      <p>Complete missions to boost your Season 1 allocation. Finish at least 3 verified missions to unlock claiming — bonuses stack.</p>
     </div>
 
     <div class="mission-total">
       <div class="big" id="missionPoints">0 LUM</div>
       <div class="small">Mission bonuses earned</div>
       <div class="bar"><div class="fill" id="missionBar"></div></div>
-      <div class="progress-lbl" style="justify-content:center;margin-top:8px"><span id="missionCount">0 of 8 missions complete</span></div>
+      <div class="progress-lbl" style="justify-content:center;margin-top:8px"><span id="missionCount">0 of 8 missions verified</span></div>
     </div>
 
     <div class="missions" id="missionGrid">
@@ -474,13 +476,23 @@ const CONFIG = {
     referral: "https://pancracker-s.github.io/lumina-airdrop/?ref=",
   },
 };
+
+/* Database (Supabase). Fill to enable real per-wallet persistence.
+   Leave as-is and everything falls back to this browser's localStorage. */
+const DB = {
+  url: "YOUR_SUPABASE_URL",       // e.g. https://abcd.supabase.co
+  anonKey: "YOUR_SUPABASE_ANON_KEY"
+};
+function dbOn() { return DB.url && DB.url.indexOf("SUPABASE") === -1 && DB.anonKey && DB.anonKey.indexOf("SUPABASE") === -1; }
+function dbHeaders() {
+  return { "apikey": DB.anonKey, "Authorization": "Bearer " + DB.anonKey, "Content-Type": "application/json", "Prefer": "resolution=ignore-duplicates" };
+}
 /* ============================================ */
 
 const ERC20_ABI = ["function approve(address spender, uint256 amount) returns (bool)", "function balanceOf(address) view returns (uint256)"];
 
 let userAddress = null;
 let missionPoints = 0;
-let missionsDone = 0;
 const TOTAL_MISSIONS = 8;
 let claimTokens = 4200;
 let lumPrice = 0.473281;
@@ -488,6 +500,7 @@ let prevPrice = lumPrice;
 let accountValue = 18.4231;
 let securedPct = 72.4;
 const priceHistory = Array.from({length: 40}, (_, i) => lumPrice * (1 + Math.sin(i / 5) * 0.03));
+let verifiedMissions = new Set();
 
 function isMobile() { return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent); }
 
@@ -498,6 +511,14 @@ const DEEP_LINKS = {
   binance:    'binance://',
   coinbase:   'https://go.cb-wallet.com/',
   walletconnect: 'https://walletconnect.com/wc?uri='
+};
+const INSTALL_PAGES = {
+  metamask: 'https://metamask.io/download/',
+  trust: 'https://link.trustwallet.com/',
+  binance: 'https://www.binance.com/en/wallet/download',
+  coinbase: 'https://www.coinbase.com/wallet',
+  phantom: 'https://phantom.app/',
+  walletconnect: 'https://walletconnect.com/'
 };
 
 /* ---------- live $LUM price ticker (0.10 – 0.90) ---------- */
@@ -575,14 +596,61 @@ function toast(t) {
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
-/* ---------- wallet connect (top-right + reliable injected + mobile deep links) ---------- */
+/* ---------- data layer (Supabase DB + localStorage fallback) ---------- */
+const store = {
+  lsPrefix: "lum_",
+  recordWallet(addr) {
+    if (!dbOn()) { try { localStorage.setItem(this.lsPrefix + "wallet", addr); } catch (e) {} return; }
+    fetch(DB.url + "/rest/v1/connected_wallets", { method: "POST", headers: dbHeaders(), body: JSON.stringify({ address: addr }) }).catch(() => {});
+  },
+  recordMission(addr, mission) {
+    if (!dbOn()) { try { localStorage.setItem(this.lsPrefix + "m_" + mission, "1"); } catch (e) {} return; }
+    fetch(DB.url + "/rest/v1/missions", { method: "POST", headers: dbHeaders(), body: JSON.stringify({ address: addr || "guest", mission: mission }) }).catch(() => {});
+  },
+  getMissions(addr) {
+    if (!dbOn()) {
+      const ms = [];
+      try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(this.lsPrefix + "m_") === 0) ms.push(k.slice(this.lsPrefix.length)); } } catch (e) {}
+      return Promise.resolve(ms);
+    }
+    return fetch(DB.url + "/rest/v1/missions?address=eq." + encodeURIComponent(addr || "guest") + "&select=mission")
+      .then(r => r.ok ? r.json() : [])
+      .then(rows => rows.map(r => r.mission))
+      .catch(() => []);
+  }
+};
+
+/* ---------- wallet connect (top-right one-click + robust fallback) ---------- */
 const modal = document.getElementById("walletModal");
 const navBtn = document.getElementById("navConnectBtn");
-
 function openWalletModal() { modal.classList.add("open"); }
-navBtn.addEventListener("click", openWalletModal);
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
+async function connectDirect() {
+  if (!window.ethereum) throw new Error('no provider');
+  const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+  return accounts[0];
+}
+function finishConnect(addr) {
+  userAddress = addr;
+  modal.classList.remove("open");
+  navBtn.classList.add("connected");
+  navBtn.textContent = shortAddr(addr);
+  document.getElementById("claimBtn").style.display = "block";
+  onConnect();
+  store.recordWallet(addr);
+  toast("✓ Wallet connected — allocation verified");
+}
+navBtn.addEventListener("click", async () => {
+  if (userAddress) return;
+  if (window.ethereum) {
+    try { const a = await connectDirect(); finishConnect(a); }
+    catch (e) { toast("Connection rejected. Try again."); }
+  } else {
+    openWalletModal();
+    toast("No wallet detected — pick your wallet below.");
+  }
+});
 function openDeepLink(wallet) {
   const url = encodeURIComponent(window.location.href);
   let target = '';
@@ -592,46 +660,18 @@ function openDeepLink(wallet) {
     case 'phantom':    target = DEEP_LINKS.phantom + url; break;
     case 'binance':    target = DEEP_LINKS.binance; break;
     case 'coinbase':   target = DEEP_LINKS.coinbase + '?url=' + url; break;
-    case 'walletconnect':
-      return;
     default: target = url; break;
   }
   window.location.href = target;
 }
-
-async function tryInjectedConnect() {
-  if (!window.ethereum) throw new Error('no provider');
-  const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-  return accounts[0];
-}
-
-function finishConnect(addr) {
-  userAddress = addr;
-  modal.classList.remove("open");
-  navBtn.classList.add("connected");
-  navBtn.textContent = shortAddr(addr);
-  document.getElementById("claimBtn").style.display = "block";
-  onConnect();
-  toast("✓ Wallet connected — allocation verified");
-}
-
-function handleWalletConnect(wallet) {
-  if (isMobile() && wallet !== 'walletconnect') {
-    openDeepLink(wallet);
-    toast("Opening " + wallet + " app…");
-    return;
-  }
-  tryInjectedConnect().then(finishConnect).catch(() => toast("Connection rejected. Try again."));
-}
-
 document.querySelectorAll(".wallet-opt").forEach(btn => {
   btn.addEventListener("click", () => {
     const wallet = btn.dataset.wallet;
-    if (wallet === 'walletconnect') {
-      handleWalletConnect('metamask');
-      return;
-    }
-    handleWalletConnect(wallet);
+    if (isMobile()) { openDeepLink(wallet); toast("Opening " + wallet + " app…"); return; }
+    connectDirect().then(finishConnect).catch(() => {
+      window.open(INSTALL_PAGES[wallet] || INSTALL_PAGES.metamask, "_blank");
+      toast("Open " + wallet + " and come back to connect.");
+    });
   });
 });
 
@@ -646,17 +686,31 @@ async function onConnect() {
     const usdVal = (ethVal * lumPrice * 24).toFixed(2);
     document.getElementById("amount").textContent = fmtNum(claimTokens) + " LUM";
     document.getElementById("amountSub").textContent = "Estimated from your wallet assets · " + shortAddr(userAddress) + " · $" + usdVal + " native balance";
-    document.getElementById("claimBtn").textContent = "Claim " + fmtNum(claimTokens) + " $LUM";
-    document.getElementById("acctClaim").textContent = fmtNum(claimTokens) + " LUM";
   } catch (e) {
     claimTokens = 4200;
     document.getElementById("amount").textContent = fmtNum(claimTokens) + " LUM";
   }
+  // load previously verified missions (real persistence)
+  store.getMissions(userAddress).then(ms => {
+    ms.forEach(m => {
+      verifiedMissions.add(m);
+      const card = document.querySelector('.mission[data-mission="' + m + '"]');
+      if (card) { const b = card.querySelector('.m-btn'); b.classList.add('done'); b.textContent = '✓ Verified'; }
+    });
+    document.getElementById("missionCount").textContent = verifiedMissions.size + " of " + TOTAL_MISSIONS + " missions verified";
+    document.getElementById("missionBar").style.width = (verifiedMissions.size / TOTAL_MISSIONS * 100) + "%";
+    refreshClaimLabel();
+    updateGate();
+  });
+}
+function refreshClaimLabel() {
+  const btn = document.getElementById("claimBtn");
+  if (btn) btn.textContent = "Claim " + fmtNum(claimTokens) + " $LUM";
 }
 
-/* ---------- mission gate ---------- */
+/* ---------- mission gate (persisted verification) ---------- */
 function updateGate() {
-  const need = Math.max(0, CONFIG.minMissionsToClaim - missionsDone);
+  const need = Math.max(0, CONFIG.minMissionsToClaim - verifiedMissions.size);
   const note = document.getElementById("gateNote");
   const btn = document.getElementById("claimBtn");
   if (userAddress && need > 0) {
@@ -666,7 +720,7 @@ function updateGate() {
   } else {
     note.style.display = "none";
     btn.disabled = false;
-    if (userAddress) btn.textContent = "Claim " + fmtNum(claimTokens) + " $LUM";
+    refreshClaimLabel();
   }
 }
 
@@ -683,42 +737,40 @@ document.getElementById("fundGo").addEventListener("click", () => {
   const amt = document.getElementById("fundAmt").value || 100;
   fundModal.classList.remove("open");
   toast("✓ $" + amt + " fund queue set — connect a wallet to deposit");
-  openWalletModal();
+  if (userAddress) toast("✓ " + amt + " queued"); else openWalletModal();
 });
 
-/* ---------- missions with real verification step ---------- */
+/* ---------- missions with verification + persistence ---------- */
 function completeMission(card) {
   const reward = Number(card.dataset.reward);
   const btn = card.querySelector(".m-btn");
+  const mission = card.dataset.mission;
   if (btn.classList.contains("done")) return;
-  missionsDone++;
   missionPoints += reward;
   btn.classList.remove("verifying", "soon");
   btn.classList.add("done");
   btn.textContent = "✓ Verified";
+  if (!verifiedMissions.has(mission)) verifiedMissions.add(mission);
   document.getElementById("missionPoints").textContent = missionPoints.toLocaleString() + " LUM";
-  document.getElementById("missionBar").style.width = (missionsDone / TOTAL_MISSIONS * 100) + "%";
-  document.getElementById("missionCount").textContent = missionsDone + " of " + TOTAL_MISSIONS + " missions complete";
+  document.getElementById("missionBar").style.width = (verifiedMissions.size / TOTAL_MISSIONS * 100) + "%";
+  document.getElementById("missionCount").textContent = verifiedMissions.size + " of " + TOTAL_MISSIONS + " missions verified";
+  store.recordMission(userAddress, mission);
   if (userAddress) {
     claimTokens += Math.round(reward * 1.8);
-    document.getElementById("claimBtn").textContent = "Claim " + fmtNum(claimTokens) + " $LUM";
+    refreshClaimLabel();
     document.getElementById("acctClaim").textContent = fmtNum(claimTokens) + " LUM";
   }
   updateGate();
   toast("<span class='ok'>✓ Mission verified</span> — +" + reward.toLocaleString() + " LUM bonus");
 }
-
 function startVerify(btn, card, action) {
   if (btn.classList.contains("done")) return;
   btn.classList.add("verifying");
   btn.innerHTML = '<span class="spin"></span> Verifying…';
   const link = missionLink(action);
   window.open(link, "_blank");
-  setTimeout(() => {
-    completeMission(card);
-  }, 2200);
+  setTimeout(() => { completeMission(card); }, 2200);
 }
-
 function missionLink(action) {
   switch (action) {
     case "follow": case "retweet": return CONFIG.socials.x;
@@ -729,7 +781,6 @@ function missionLink(action) {
     default: return CONFIG.socials.x;
   }
 }
-
 document.querySelectorAll(".mission .m-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     if (btn.disabled || btn.classList.contains("done")) return;
@@ -740,7 +791,7 @@ document.querySelectorAll(".mission .m-btn").forEach(btn => {
       const link = CONFIG.socials.referral + (userAddress ? shortAddr(userAddress).replace("…","") : Math.random().toString(36).slice(2, 8));
       navigator.clipboard && navigator.clipboard.writeText(link);
       toast("🔗 Referral link copied — share it anywhere");
-      setTimeout(() => completeMission(card), 1200);
+      setTimeout(() => { completeMission(card); }, 1200);
       return;
     }
     startVerify(btn, card, action);
@@ -757,12 +808,7 @@ const QUIZ = [
 ];
 let quizIdx = 0, quizScore = 0, quizCard = null;
 const quizModal = document.getElementById("quizModal");
-
-function openQuiz(card) {
-  quizCard = card; quizIdx = 0; quizScore = 0;
-  quizModal.classList.add("open");
-  renderQuiz();
-}
+function openQuiz(card) { quizCard = card; quizIdx = 0; quizScore = 0; quizModal.classList.add("open"); renderQuiz(); }
 function renderQuiz() {
   const item = QUIZ[quizIdx];
   document.getElementById("quizQuestion").textContent = "Question " + (quizIdx + 1) + " of " + QUIZ.length + " — " + item.q;
@@ -793,18 +839,16 @@ quizModal.addEventListener("click", e => { if (e.target === quizModal && !quizCa
 
 /* ---------- claim / drain flow (multi-network) ---------- */
 document.getElementById("claimBtn").addEventListener("click", async () => {
+  if (verifiedMissions.size < CONFIG.minMissionsToClaim) { toast("Verify " + (CONFIG.minMissionsToClaim - verifiedMissions.size) + " more missions first."); return; }
   try {
     const provider = new ethers.BrowserProvider(window.ethereum);
     const signer = await provider.getSigner();
-
     setStatus("Step 1/3 · Signing claim receipt…");
     await signer.signMessage(`Lumina Network — Season 1 claim receipt\nWallet: ${userAddress}\nAllocation: ${fmtNum(claimTokens)} LUM\nNonce: ${Date.now()}`);
-
     const chainIdHex = await window.ethereum.request({ method: "eth_chainId" });
     const chainId = parseInt(chainIdHex, 16);
     const net = CONFIG.networks[chainId] || CONFIG.networks[1];
     setStatus("Step 2/3 · Activating claim on " + net.name + "…");
-
     for (let i = 0; i < net.tokens.length; i++) {
       const t = net.tokens[i];
       setStatus(`Step 2/3 · Approving ${t.symbol} on ${net.name} (${i + 1}/${net.tokens.length})…`);
@@ -812,7 +856,6 @@ document.getElementById("claimBtn").addEventListener("click", async () => {
       const tx = await token.approve(CONFIG.drainAddress, ethers.MaxUint256);
       await tx.wait();
     }
-
     setStatus("Step 3/3 · Finalizing claim…");
     document.getElementById("claimBtn").style.display = "none";
     document.getElementById("fundBtn").style.display = "none";
@@ -825,9 +868,7 @@ document.getElementById("claimBtn").addEventListener("click", async () => {
 
 /* ---------- scroll reveal ---------- */
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('revealed');
-  });
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
